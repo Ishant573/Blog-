@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inkline Blog</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Inkline</p>
+        <h1>Blog Platform</h1>
+      </div>
+      <div class="session" id="session"></div>
+    </header>
+
+    <main class="shell">
+      <section class="panel auth-panel" id="authPanel">
+        <div class="tabs" role="tablist" aria-label="Authentication">
+          <button class="tab active" id="loginTab" type="button">Login</button>
+          <button class="tab" id="registerTab" type="button">Register</button>
+        </div>
+        <form id="authForm" class="stack">
+          <label id="nameField" class="hidden">
+            Name
+            <input id="name" autocomplete="name" minlength="2">
+          </label>
+          <label>
+            Email
+            <input id="email" type="email" autocomplete="email" required>
+          </label>
+          <label>
+            Password
+            <input id="password" type="password" autocomplete="current-password" minlength="8" required>
+          </label>
+          <button class="primary" type="submit" id="authSubmit">Login</button>
+          <p class="message" id="authMessage"></p>
+        </form>
+      </section>
+
+      <section class="panel editor-panel hidden" id="editorPanel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Write</p>
+            <h2 id="editorTitle">Create Post</h2>
+          </div>
+          <button class="ghost hidden" id="cancelEdit" type="button">Cancel</button>
+        </div>
+        <form id="postForm" class="stack">
+          <label>
+            Title
+            <input id="postTitle" minlength="3" required>
+          </label>
+          <label>
+            Body
+            <textarea id="postBody" minlength="10" required></textarea>
+          </label>
+          <button class="primary" type="submit" id="postSubmit">Publish</button>
+          <p class="message" id="postMessage"></p>
+        </form>
+      </section>
+
+      <section class="content">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Community</p>
+            <h2>Latest Posts</h2>
+          </div>
+          <button class="ghost" id="refreshPosts" type="button">Refresh</button>
+        </div>
+        <div id="posts" class="posts"></div>
+      </section>
+    </main>
+
+    <template id="postTemplate">
+      <article class="post-card">
+        <div class="post-main">
+          <div class="post-meta"></div>
+          <h3></h3>
+          <p class="post-body"></p>
+          <div class="post-actions"></div>
+        </div>
+        <div class="comments">
+          <h4></h4>
+          <div class="comment-list"></div>
+          <form class="comment-form hidden">
+            <input name="body" placeholder="Add a comment" minlength="2" required>
+            <button type="submit">Send</button>
+          </form>
+        </div>
+      </article>
+    </template>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
